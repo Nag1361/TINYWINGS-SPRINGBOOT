@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Tiny Wings</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <header>
+        <div>
+            <img src="TINY-WINGS-04-11-2024.png" alt="Logo" class="logo">
+           
+        </div>
+         <a href="home.html" class="back-button">Back</a>
+    </header>
+
+    <div class="container">
+        <div class="profile-header">
+            <div>
+                <img src="placeholder.png" alt="Profile Picture" class="profile-pic" id="profilePic">
+                <input type="file" class="input-file" id="fileUpload" accept="image/*" onchange="previewImage(event)"><br>
+                <button class="upload-btn" onclick="document.getElementById('fileUpload').click()">Upload Picture</button>
+            </div>
+            <div class="profile-info">
+                <h1 id="profileName">Child's Name</h1>
+                <p id="profileAge">Age: 0-5 years</p>
+                <p id="profileLocation">Location: Unknown</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-group">
+                <label for="childName">Child's Name</label>
+                <input type="text" id="childName" placeholder="Enter child's name">
+            </div>
+            <div class="form-group">
+                <label for="motherName">Mother's Name</label>
+                <input type="text" id="motherName" placeholder="Enter mother's name">
+            </div>
+            <div class="form-group">
+                <label for="birthdate">Birthdate</label>
+                <input type="date" id="birthdate">
+            </div>
+            <div class="form-group">
+                <label for="childAge">Child's Age</label>
+                <input type="text" id="childAge" placeholder="Enter child's age">
+            </div>
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" placeholder="Enter location">
+            </div>
+            <div class="form-group">
+                <label for="additionalInfo">Additional Information</label>
+                <textarea id="additionalInfo" placeholder="Enter any additional information" rows="4"></textarea>
+            </div>
+            <button class="save-btn" onclick="saveProfile()">Save Profile</button>
+        </div>
+
+        <!-- Success/Error Message -->
+        <div class="message" id="messageBox"></div>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const file = event.target.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('profilePic').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProfile() {
+            const name = document.getElementById('childName').value;
+            const motherName = document.getElementById('motherName').value;
+            const birthdate = document.getElementById('birthdate').value;
+            const age = document.getElementById('childAge').value;
+            const location = document.getElementById('location').value;
+            const additionalInfo = document.getElementById('additionalInfo').value;
+            const messageBox = document.getElementById('messageBox');
+
+            // Simple validation
+            if (!name || !age || !birthdate) {
+                messageBox.textContent = "Please fill out the required fields.";
+                messageBox.className = 'message error';
+                messageBox.style.display = 'block';
+                return;
+            }
+
+            // Update profile details
+            document.getElementById('profileName').textContent = name || 'Child\'s Name';
+            document.getElementById('profileAge').textContent = `Age: ${age}`;
+            document.getElementById('profileLocation').textContent = `Location: ${location || 'Unknown'}`;
+
+            // Show success message
+            messageBox.textContent = "Profile saved successfully!";
+            messageBox.className = 'message success';
+            messageBox.style.display = 'block';
+
+            // Hide the message after 3 seconds
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

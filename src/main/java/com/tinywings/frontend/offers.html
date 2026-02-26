@@ -1,0 +1,202 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seasonal Offers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0a881;
+        }
+        header {
+            background-color: #e4872a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .offers-container {
+            width: 80%;
+            max-width: 1200px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .category {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .category button {
+            padding: 10px 20px;
+            background-color: #e4872a;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .category button:hover {
+            background-color: #e4872a;
+        }
+        .offer-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .offer-card {
+            background-color: #f3f3f3;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .offer-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .offer-card h3 {
+            font-size: 20px;
+            margin-top: 15px;
+            color: #333;
+        }
+        .offer-card p {
+            font-size: 16px;
+            color: #555;
+        }
+        .offer-card .discount {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff5722;
+            margin-top: 10px;
+        }
+        .offer-card button {
+            padding: 10px 20px;
+            background-color: #e4872a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .offer-card button:hover {
+            background-color: #45a049;
+        }
+        .back-button {
+            background-color: #e4872a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .logo img {
+            width: 200px; /* Adjust width as needed */
+            height: auto; /* Maintain aspect ratio */
+        }
+    </style>
+</head>
+<body>
+    <!-- Logo Section -->
+    <div class="logo">
+        <img src="TINY-WINGS-04-11-2024.png" alt="Logo">
+    </div>
+    <button class="back-button" onclick="goHome()">Back to Home</button>
+
+    <h2>Exclusive Offers for You!</h2>
+
+    <!-- Category Buttons to Filter Offers -->
+    <div class="category">
+        <button onclick="filterOffers('baby-care')">Baby Care</button>
+        <button onclick="filterOffers('clothing')">Clothing</button>
+        <button onclick="filterOffers('health')">Health Products</button>
+        <button onclick="filterOffers('all')">All Offers</button>
+    </div>
+
+    <!-- Offers List -->
+    <div id="offerList" class="offer-list">
+        <!-- Baby Care Offers -->
+        <div class="offer-card baby-care">
+            <img src="shampoo.jpg" alt="Baby Shampoo Discount">
+            <h3>Baby Shampoo Discount</h3>
+            <p>Get 20% off on baby shampoos this season.</p>
+            <div class="discount">20% OFF</div>
+            <button>Grab Offer</button>
+        </div>
+        <div class="offer-card baby-care">
+            <img src="https://m.media-amazon.com/images/I/71B-+FxERYL._AC_UL480_FMwebp_QL65_.jpg" alt="Baby Diaper Sale">
+            <h3>Baby Diaper Sale</h3>
+            <p>Buy one, get one free on selected baby diapers.</p>
+            <div class="discount">BOGO Free</div>
+            <button>Grab Offer</button>
+        </div>
+
+        <!-- Clothing Offers -->
+        <div class="offer-card clothing">
+            <img src="https://m.media-amazon.com/images/I/81MHNGGFNFL._SX679_.jpg"Winter Clothing Sale">
+            <h3>Winter Clothing Sale</h3>
+            <p>Up to 50% off on winter clothing for kids.</p>
+            <div class="discount">50% OFF</div>
+            <button>Grab Offer</button>
+        </div>
+        <div class="offer-card clothing">
+            <img src="https://m.media-amazon.com/images/I/81QWkR+2YQL._AC_UL480_FMwebp_QL65_.jpg" alt="Baby Dresses Discount">
+            <h3>Baby Dresses Discount</h3>
+            <p>Flat 25% off on baby dresses.</p>
+            <div class="discount">25% OFF</div>
+            <button>Grab Offer</button>
+        </div>
+
+        <!-- Health Products Offers -->
+        <div class="offer-card health">
+            <img src="https://m.media-amazon.com/images/I/71wdWjOJshL._AC_UL480_FMwebp_QL65_.jpg" alt="Vitamins & Supplements Sale">
+            <h3>Vitamins & Supplements Sale</h3>
+            <p>Get 15% off on selected baby vitamins.</p>
+            <div class="discount">15% OFF</div>
+            <button>Grab Offer</button>
+        </div>
+        <div class="offer-card health">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/31gT4TkscOL._SX300_SY300_QL70_FMwebp_.jpg" alt="Baby Care Cream Offer">
+            <h3>Baby Care Cream Offer</h3>
+            <p>Buy one, get 1 free on baby care creams.</p>
+            <div class="discount">BOGO Free</div>
+            <button>Grab Offer</button>
+        </div>
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = 'home.html';
+        }
+
+        // Function to filter offers based on category
+        function filterOffers(category) {
+            const allOffers = document.querySelectorAll('.offer-card');
+            allOffers.forEach(offer => {
+                if (category === 'all' || offer.classList.contains(category)) {
+                    offer.style.display = 'block';
+                } else {
+                    offer.style.display = 'none';
+                }
+            });
+        }
+
+        // Default to show all offers on page load
+        window.onload = () => filterOffers('all');
+    </script>
+</body>
+</html>

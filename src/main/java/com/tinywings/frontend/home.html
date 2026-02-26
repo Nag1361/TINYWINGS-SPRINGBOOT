@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Home - Tiny Wings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="styles.css">
+
+<style>
+/* (YOUR EXISTING CSS – unchanged) */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    overflow-x: hidden;
+    background-image: url("pexels-kelvinocta16-1973270.jpg");
+    background-size: center;
+    background-position: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background-color: rgba(255, 239, 206, 0.8);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+    width: 180px;
+    height: auto;
+}
+
+.search-bar {
+    flex-grow: 1;
+    margin-left: 20px;
+    text-align: center;
+}
+
+.search-input {
+    width: 85%;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+}
+
+.nav-bar {
+    background-color: rgba(255, 239, 206, 0.9);
+    padding: 15px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.nav-bar a {
+    color: #f28c06;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background-color: #fff;
+}
+
+/* BODY BUTTONS */
+.body-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 60px 0;
+}
+
+.body-button {
+    padding: 20px 40px;
+    font-size: 20px;
+    color: #fff;
+    background-color: #f28c06;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.submenu {
+    display: none;
+    background-color: #fff;
+    position: absolute;
+    z-index: 10;
+    width: 250px;
+    padding: 10px;
+}
+.submenu a {
+    display: block;
+    padding: 10px;
+    color: #f28c06;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="TINY-WINGS-04-11-2024.png" alt="LOGO">
+    </div>
+
+    <div class="search-bar">
+        <input type="text" class="search-input" placeholder="Search for products, health tips...">
+    </div>
+
+    <div class="nav-bar">
+        <a href="home.html">Home</a>
+        <a href="offers.html">Offers</a>
+        <a href="cart.html">Cart</a>
+        <a href="profile.html">Profile</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</header>
+
+<!-- BODY BUTTONS -->
+<div class="body-buttons">
+    <button class="body-button" id="childGrowthBtn" onclick="toggleSubmenu('growthSubmenu')">Child Growth</button>
+    <button class="body-button" id="shopBtn" onclick="toggleSubmenu('shopSubmenu')">Shopping</button>
+    <a href="enquiry.html" class="body-button">Enquiry</a>
+    <a href="updates.html" class="body-button">Latest Updates</a>
+</div>
+
+<!-- SUBMENUS -->
+<div class="submenu" id="growthSubmenu">
+    <a href="0-9months.html">0-9 months</a>
+    <a href="9-12.html">9-12 months</a>
+    <a href="1-3.html">1-3 years</a>
+    <a href="3-5.html">3-5 years</a>
+    <a href="5-10.html">5-10 years</a>
+</div>
+
+<div class="submenu" id="shopSubmenu">
+    <a href="healthcare.html">Health Care</a>
+    <a href="babycare.html">Baby Care</a>
+    <a href="footware.html">Footwear</a>
+    <a href="hairproducts.html">Hair Products</a>
+    <a href="clothing.html">Clothing</a>
+</div>
+
+<script>
+// 🔐 PROTECT PAGE – LOGIN REQUIRED
+const token = localStorage.getItem("token");
+
+if (!token) {
+    alert("Please login first");
+    window.location.href = "login.html";
+}
+
+// 🔁 LOGOUT
+function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("username");
+    window.location.href = "login.html";
+}
+
+// 🧭 SUBMENU TOGGLE
+function toggleSubmenu(menuId) {
+    const submenu = document.getElementById(menuId);
+    const button = menuId === 'growthSubmenu'
+        ? document.getElementById('childGrowthBtn')
+        : document.getElementById('shopBtn');
+
+    const rect = button.getBoundingClientRect();
+    submenu.style.left = `${rect.left}px`;
+    submenu.style.top = `${rect.bottom + window.scrollY}px`;
+    submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+}
+
+// 🔗 OPTIONAL: CALL BACKEND WITH TOKEN (Example)
+async function testBackend() {
+    try {
+        const res = await fetch("http://localhost:8081/api/auth/test", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+        const data = await res.text();
+        console.log("Backend says:", data);
+    } catch (err) {
+        console.error("Backend error:", err);
+    }
+}
+</script>
+
+</body>
+</html>

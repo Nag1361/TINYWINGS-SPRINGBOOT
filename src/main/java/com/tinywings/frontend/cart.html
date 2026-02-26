@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Tiny Wings</title>
+    <link rel="stylesheet" href="cart.css">
+
+</head>
+<body>
+    <header>
+        <div>
+            <a href="home.html" style="text-decoration: none; color: #f28c06; font-weight: bold;">Home</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Your Cart</h1>
+        <div class="cart-item">
+            <div class="item-info">
+                <img src="https://m.media-amazon.com/images/I/4101XroVouL._SX679_.jpg" alt="Product Image" class="item-img">
+                <div class="item-details">
+                    <div class="item-name">Baby Lotion</div>
+                    <div class="item-price">$12.99</div>
+                </div>
+            </div>
+            <div class="item-actions">
+                <button class="quantity-btn" onclick="updateQuantity('decrease', 1)">-</button>
+                <input type="number" class="quantity-input" id="quantity1" value="1" min="1">
+                <button class="quantity-btn" onclick="updateQuantity('increase', 1)">+</button>
+                <button class="remove-btn" onclick="removeItem(1)">Remove</button>
+            </div>
+        </div>
+        <div class="cart-item">
+            <div class="item-info">
+                <img src="shampoo.jpg" alt="Product Image" class="item-img">
+                <div class="item-details">
+                    <div class="item-name">Baby Shampoo</div>
+                    <div class="item-price">$9.49</div>
+                </div>
+            </div>
+            <div class="item-actions">
+                <button class="quantity-btn" onclick="updateQuantity('decrease', 2)">-</button>
+                <input type="number" class="quantity-input" id="quantity2" value="1" min="1">
+                <button class="quantity-btn" onclick="updateQuantity('increase', 2)">+</button>
+                <button class="remove-btn" onclick="removeItem(2)">Remove</button>
+            </div>
+        </div>
+
+        <div class="checkout-section">
+            <div class="total-price">Total: $22.48</div>
+            <button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <a href="javascript:window.history.back();" class="back-btn">Back</a>
+
+    <script>
+        function updateQuantity(action, itemId) {
+            const quantityInput = document.getElementById(`quantity${itemId}`);
+            let quantity = parseInt(quantityInput.value);
+            if (action === 'increase') {
+                quantity++;
+            } else if (action === 'decrease' && quantity > 1) {
+                quantity--;
+            }
+            quantityInput.value = quantity;
+        }
+
+        function removeItem(itemId) {
+            const cartItem = document.querySelector(`#quantity${itemId}`).closest('.cart-item');
+            cartItem.remove();
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            const cartItems = document.querySelectorAll('.cart-item');
+            cartItems.forEach(item => {
+                const price = parseFloat(item.querySelector('.item-price').textContent.replace('$', ''));
+                const quantity = parseInt(item.querySelector('.quantity-input').value);
+                total += price * quantity;
+            });
+            document.querySelector('.total-price').textContent = `Total: $${total.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>

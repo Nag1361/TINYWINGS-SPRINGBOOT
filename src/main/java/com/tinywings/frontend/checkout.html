@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Tiny Wings</title>
+    <link rel="stylesheet" href="checkout.css">
+
+</head>
+<body>
+    <header>
+        <!-- Logo Section with an img tag to display the logo -->
+        <div class="logo">
+            <a href="home.html">
+                <img src="TINY-WINGS-04-11-2024.png" alt="Tiny Wings Logo">
+            </a>
+        </div>
+        
+        <div>
+            <a href="home.html" style="text-decoration: none; color: #f28c06; font-weight: bold;">Home</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Checkout</h1>
+        <form onsubmit="confirmOrder(event)">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="address">Shipping Address</label>
+            <input type="text" id="address" name="address" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="number" id="phone" name="phone" required>
+
+            <label for="card">Card Number</label>
+            <input type="number" id="card" name="card" placeholder="Enter your card number" required>
+
+            <label for="expiration">Expiration Date (MM/YY)</label>
+            <input type="text" id="expiration" name="expiration" placeholder="MM/YY" required>
+
+            <label for="cvv">CVV</label>
+            <input type="number" id="cvv" name="cvv" placeholder="3-digit code" required>
+
+            <div class="summary">
+                <h2>Order Summary</h2>
+                <p>Items Total: $22.48</p>
+                <p>Shipping: $5.00</p>
+                <p><strong>Total: $27.48</strong></p>
+            </div>
+
+            <input type="submit" value="Confirm and Pay">
+        </form>
+    </div>
+
+    <script>
+        function confirmOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+
+            alert(`Thank you, ${name}! Your order has been placed. A confirmation email has been sent to ${email}.`);
+            window.location.href = 'successful.html'; // Redirect to successful.html after payment
+        }
+    </script>
+</body>
+</html>
