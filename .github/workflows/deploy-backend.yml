@@ -1,0 +1,44 @@
+name: Deploy Backend to Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      migrations_verified:
+        description: "Production migrations applied and validated for this release"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-backend:
+    if: github.ref == 'refs/heads/main' && inputs.migrations_verified
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Verify backend
+        working-directory: backend/tiny-wings-api
+        run: chmod +x mvnw && ./mvnw clean verify -B
+
+      - name: Trigger Render deployment
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          curl --fail --silent --show-error \
+            --request POST \
+            "${RENDER_DEPLOY_HOOK}&ref=${GITHUB_SHA}" \
+            --output /dev/null
