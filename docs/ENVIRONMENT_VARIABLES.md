@@ -45,3 +45,12 @@ All templates use placeholders only. **Never commit real `.env` files or secrets
 | Variable | Required in Prod | Default | Purpose |
 | :--- | :--- | :--- | :--- |
 | `VITE_API_BASE_URL` | Yes | `/api/v1` (prod proxy) | Backend API base path. Use `/api/v1` when proxying via Vercel rewrites. |
+
+## Database Account Separation & CI/CD Secrets
+- **Separate TiDB Cloud Accounts**:
+  - **Runtime DB user** (Render `DB_USERNAME` / `DB_PASSWORD`): DML only (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) — no DDL privileges.
+  - **Migration DB user** (operator-only migration runs): DDL + DML privileges required to apply Flyway `V1`–`V14` and future sequential migrations.
+- **GitHub Actions Secrets** (configured in repository settings, never committed):
+  - `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `VERCEL_TOKEN` (used by `.github/workflows/ci.yml` `deploy-frontend`)
+  - `RENDER_DEPLOY_HOOK` (used by `.github/workflows/deploy-backend.yml` manual `workflow_dispatch`)
+
